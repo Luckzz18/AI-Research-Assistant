@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  background: #f7f7f8;
+  color: #1a1a1a;
+}
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #14213d;
+  color: white;
+}
+.app-header h1 { font-size: 18px; margin: 0; }
+
+.search-form { display: flex; gap: 8px; }
+.search-form input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  width: 280px;
+}
+.search-form button, .app button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background: #fca311;
+  color: #14213d;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.app-body { flex: 1; display: flex; overflow: hidden; }
+
+.sidebar {
+  width: 300px;
+  padding: 16px;
+  border-right: 1px solid #e2e2e2;
+  overflow-y: auto;
+  background: white;
+}
+
+.upload-box {
+  border: 2px dashed #cfcfcf;
+  border-radius: 10px;
+  padding: 24px 12px;
+  text-align: center;
+  cursor: pointer;
+  color: #666;
+  margin-bottom: 16px;
+}
+.upload-box.dragging { border-color: #fca311; background: #fff8ec; }
+
+.doc-list { list-style: none; padding: 0; margin: 0; }
+.doc-list li {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.doc-list li:hover { background: #f0f0f0; }
+.doc-list li.active { background: #14213d; color: white; }
+.doc-row { display: flex; justify-content: space-between; align-items: center; }
+.doc-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-meta { font-size: 12px; opacity: 0.7; }
+.delete-btn { background: none; border: none; color: inherit; font-size: 18px; cursor: pointer; padding: 0 4px; }
+
+.main-panel { flex: 1; padding: 24px; overflow-y: auto; }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+
+.summary-text, .qa-answer { line-height: 1.5; white-space: pre-wrap; }
+
+.ask-form { display: flex; gap: 8px; margin-top: 8px; }
+.ask-form input { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+
+.qa-list { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.qa-item { background: white; border: 1px solid #eee; border-radius: 8px; padding: 12px; }
+.qa-question { font-weight: 600; margin: 0 0 6px; }
+.qa-answer { margin: 0; }
+
+.muted { color: #888; }
+.error-text { color: #c0392b; margin-top: 8px; }
+
+.search-result-item { padding: 12px; border-radius: 8px; cursor: pointer; border: 1px solid #eee; margin-bottom: 8px; background: white; }
+.search-result-item:hover { border-color: #fca311; }
